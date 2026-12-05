@@ -1,0 +1,206 @@
+/* Home page in the Liquid Glass style (design B1). Used by _layouts/home-glass.html.
+   Glass only on the sidebar (the functional layer); the content sits in a plain
+   white window. Light only: the site dropped dark mode in April 2026. */
+
+:root {
+  --ink: #1d1d1f;
+  --ink-2: #3a3a3c;
+  --ink-3: #424245;
+  --muted: #6e6e73;    /* 5.07:1 on white, 4.66:1 on --tile */
+  --muted-2: #5c5c61;  /* 6.1:1 on --tile */
+  --link: #0066cc;     /* 5.6:1 on white */
+  --link-hover: #0077ed;
+  --page: #d9e6e8;
+  --tile: #f5f5f7;
+  --hair: #e8e8ed;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; }
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); }
+a:focus-visible { outline: 3px solid rgba(0, 102, 204, .5); outline-offset: 2px; border-radius: 8px; }
+h1, h2, h3 { font-family: var(--display); }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 10;
+  padding: 10px 16px; border-radius: 12px;
+  background: #fff; color: var(--ink); font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .15);
+}
+.skip:focus { top: 12px; }
+
+/* Wallpaper: a small pre-blurred image made from the two papers' figures. */
+.wall {
+  position: fixed; inset: 0; z-index: 0;
+  background: var(--page) url("../../images/home-wallpaper.jpg") center / cover no-repeat;
+}
+
+.frame {
+  position: relative; z-index: 1;
+  max-width: 1320px; margin: 0 auto; padding: 20px;
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px;
+}
+
+/* Liquid Glass, regular variant: blur + saturation, white fill, 1px rim light. */
+.lg {
+  position: relative;
+  background: rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  backdrop-filter: blur(30px) saturate(1.6);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .9), inset 0 -1px 1px rgba(255, 255, 255, .35),
+              0 0 0 .5px rgba(0, 0, 0, .06), 0 20px 50px rgba(0, 40, 50, .14);
+}
+.lg::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, .6));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ---------- Sidebar ---------- */
+.side {
+  flex: 1 1 280px; max-width: 300px;
+  position: sticky; top: 20px;
+  height: calc(100vh - 40px);
+  overflow-y: auto; scrollbar-width: thin;
+  border-radius: 30px; padding: 28px 16px 20px;
+  display: flex; flex-direction: column; gap: 26px;
+}
+.me { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 8px; }
+.avatar {
+  width: 104px; height: 104px; border-radius: 50%;
+  object-fit: cover; object-position: 50% 28%;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .7), 0 10px 28px rgba(0, 40, 50, .2);
+}
+.me__name { margin: 16px 0 0; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+.me__name span { font-weight: 500; color: var(--ink-2); }
+.me__role { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.side nav { display: flex; flex-direction: column; gap: 2px; }
+.side__label { margin: 0 12px 6px; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #48484a; }
+.item {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 40px; padding: 0 12px; border-radius: 12px;
+  color: var(--ink); font-size: 15px; font-weight: 500;
+}
+.item svg { flex: none; color: var(--link); }
+.item:hover { background: rgba(0, 0, 0, .05); color: var(--ink); }
+.item.sel { background: rgba(0, 0, 0, .08); font-weight: 600; }
+
+/* ---------- Window ---------- */
+.win {
+  flex: 999 1 560px; min-width: 0;
+  background: #fff; border-radius: 30px;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .08), 0 30px 80px rgba(0, 40, 50, .18);
+  padding: 64px 72px 80px;
+}
+#about { scroll-margin-top: 24px; }
+.big { margin: 0 0 20px; font-size: 60px; line-height: 1.05; font-weight: 700; letter-spacing: -.035em; }
+.big span { font-weight: 500; color: var(--muted); }
+
+.prose > p { margin: 0; max-width: 760px; font-size: 19px; line-height: 1.65; }
+.prose > p + p { margin-top: .9em; }
+.prose h2 { margin: 64px 0 20px; font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -.025em; scroll-margin-top: 24px; }
+.prose h2#publications { margin-top: 72px; }
+.prose h2#news { margin: 56px 0 12px; }
+.prose ul { margin: 0; padding-left: 1.2em; font-size: 17px; line-height: 1.5; }
+
+/* News: "**Date** — text" lines become two-column rows with hairlines. */
+#news + ul { list-style: none; padding: 0; }
+#news + ul li { position: relative; padding: 16px 0 16px 144px; border-top: 1px solid var(--hair); font-size: 17px; line-height: 1.45; }
+#news + ul li > strong:first-child { position: absolute; left: 0; top: 16px; width: 120px; font-size: 15px; line-height: 24.65px; font-weight: 600; color: var(--muted); }
+.sep { display: none; }
+
+/* ---------- Publications: one identical tile per paper ---------- */
+.pubs { display: flex; flex-direction: column; gap: 24px; }
+.pub { border-radius: 28px; background: var(--tile); padding: 20px 20px 28px; }
+.pub__fig {
+  display: block; background: #fff; border-radius: 18px; padding: 18px;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .07), 0 1px 2px rgba(0, 0, 0, .04), 0 10px 30px rgba(0, 30, 40, .06);
+  transition: box-shadow .2s ease;
+}
+a.pub__fig:hover { box-shadow: 0 0 0 .5px rgba(0, 0, 0, .09), 0 2px 4px rgba(0, 0, 0, .05), 0 16px 40px rgba(0, 30, 40, .12); }
+/* Same 2:1 frame for every figure; contain = the whole figure is always visible. */
+.pub__fig img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
+.pub__txt { display: flex; flex-direction: column; gap: 10px; padding: 24px 0 0; }
+.pub__venue { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 24px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.pub__badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 24px; padding: 0 10px; border-radius: 999px;
+  background: #fff1de; color: #9a4500;   /* 5.9:1 */
+  font-size: 13px; font-weight: 600;
+}
+.pub__title { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; }
+.pub__title a { color: var(--ink); }
+.pub__title a:hover { color: var(--link); }
+.pub__au { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-3); }
+.pub__au strong { font-weight: 600; color: var(--ink); }
+.pub__sum { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted-2); }
+.pub__links { margin-top: 4px; display: flex; flex-wrap: wrap; column-gap: 24px; }
+.lnk {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 44px; margin: -11px 0;   /* 44px touch target, 22px visual line */
+  font-size: 15px; font-weight: 600; color: var(--link);
+}
+.lnk:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Short desktop windows: keep the whole sidebar visible ---------- */
+@media (min-width: 761px) and (max-height: 720px) {
+  .side { gap: 16px; padding-top: 20px; }
+  .avatar { width: 76px; height: 76px; }
+  .me__name { margin-top: 12px; font-size: 20px; }
+  .item { min-height: 36px; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  .frame { padding: 12px; gap: 12px; }
+  .side { position: relative; top: auto; height: auto; max-width: none; overflow: visible; border-radius: 26px; padding: 24px 16px 16px; gap: 16px; }
+  .side .sections { display: none; }
+  .side .contact { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .side .contact .side__label { display: none; }
+  .side .contact .item { min-height: 44px; background: rgba(255, 255, 255, .55); }
+  .win { padding: 36px 22px 48px; border-radius: 26px; }
+  .big { font-size: 44px; }
+  .prose > p { font-size: 17px; }
+  .prose h2 { font-size: 28px; }
+  .prose h2#publications { margin-top: 56px; }
+  .prose h2#news { margin-top: 48px; }
+  #news + ul li { padding-left: 0; }
+  #news + ul li > strong:first-child { position: static; display: block; width: auto; margin-bottom: 2px; line-height: 1.5; }
+  .pub { padding: 10px 10px 22px; border-radius: 22px; }
+  .pub__fig { padding: 10px; border-radius: 14px; }
+  .pub__txt { padding: 18px 4px 0; }
+  .pub__title { font-size: 20px; }
+}
+
+/* ---------- Accessibility fallbacks ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pub__fig { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .lg { background: #f5f5f7; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .lg { background: #fff; box-shadow: 0 0 0 1px var(--muted); }
+  .win, .pub__fig { box-shadow: 0 0 0 1px var(--muted); }
+}
+@media print {
+  .wall, .side, .skip { display: none; }
+  .frame { display: block; padding: 0; }
+  .win { box-shadow: none; padding: 0; }
+}

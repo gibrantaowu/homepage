@@ -6,7 +6,8 @@
   excerpt: "Abstention benchmarking in embodied QA—when models should decline to answer versus humans."
   paper_url: "https://arxiv.org/abs/2512.04597"
   website_url: ""
-  image: /images/highlights/abstain-eqa.png
+  image: /images/highlights/abstain-eqa-fig1.jpg
+  image_alt: "Figure 1 of the paper. Left: an elderly person asks whether the bathroom floor is wet, and the robot answers “dry” without ever having seen the bathroom. Right: a question about pillows that does not say which pillows sends the robot exploring at random."
   tags:
     - embodied-qa
     - abstention
@@ -20,6 +21,7 @@
   paper_url: "https://arxiv.org/abs/2412.10726"
   website_url: ""
   image: /images/highlights/noisy-eqa.png
+  image_alt: "Figure 1 of the paper. A clear question leads the robot straight to the dining table, while a mistaken one (kitchen instead of dining room) sends it round a wrong loop; below, a taxonomy of noisy questions."
   tags:
     - embodied-qa
     - robotics

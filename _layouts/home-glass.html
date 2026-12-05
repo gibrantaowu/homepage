@@ -1,0 +1,121 @@
+---
+---
+{% comment %}
+  Home page in the Liquid Glass style (design B1): a glass sidebar on a blurred
+  wallpaper, the content in a plain white window. Styles: assets/css/home-glass.css.
+  Content still comes from the usual places:
+  - _pages/about.md: title "Name(中文名)", bio, ## sections, News list
+  - _data/publications_list.yml: papers (rendered by publication-cards.html)
+  - _config.yml author: photo, role, employer, location, links
+  The "On this page" list is built from the page's ## headings.
+{% endcomment %}
+{%- assign author = site.author -%}
+{%- assign title_norm = page.title | default: author.name | replace: "（", "(" | replace: "）", ")" -%}
+{%- assign title_parts = title_norm | split: "(" -%}
+{%- assign name_en = title_parts[0] | strip -%}
+{%- assign name_zh = title_parts[1] | remove: ")" | strip -%}
+{%- if author.avatar contains "://" -%}
+  {%- assign avatar_src = author.avatar -%}
+{%- else -%}
+  {%- assign avatar_src = author.avatar | prepend: "/images/" | relative_url -%}
+{%- endif -%}
+{%- if author.github contains "://" -%}
+  {%- assign github_url = author.github -%}
+{%- elsif author.github -%}
+  {%- assign github_url = author.github | prepend: "https://github.com/" -%}
+{%- endif -%}
+{%- comment -%} News lines are "**Date** — text": keep the dash for readers without CSS, hide it in the two-column row. {%- endcomment -%}
+{%- assign body = content | replace: "</strong> — ", '</strong><span class="sep"> — </span>' | replace: "</strong> – ", '</strong><span class="sep"> – </span>' | replace: "</strong> - ", '</strong><span class="sep"> - </span>' -%}
+{%- assign h2_parts = body | split: '<h2 id="' -%}
+<!doctype html>
+<html lang="{{ site.locale | slice: 0,2 | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include seo.html %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/home-glass.css' | relative_url }}">
+{% include head/custom.html %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wall" aria-hidden="true"></div>
+
+<div class="frame">
+
+<aside class="lg side">
+  <div class="me">
+    <img class="avatar" src="{{ avatar_src }}" alt="{{ author.name }}" width="104" height="104" fetchpriority="high">
+    <p class="me__name">{{ author.name }}{% if name_zh != "" %} <span lang="zh">{{ name_zh }}</span>{% endif %}</p>
+    <p class="me__role">{% if author.bio %}{{ author.bio }}{% endif %}{% if author.employer %}<br>{{ author.employer }}{% endif %}{% if author.location %}<br>{{ author.location }}{% endif %}</p>
+  </div>
+
+  <nav class="sections" aria-label="On this page">
+    <p class="side__label">On this page</p>
+    <a class="item" href="#about"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>About</a>
+    {%- for part in h2_parts offset:1 -%}
+      {%- assign hid = part | split: '"' | first -%}
+      {%- assign htext = part | split: '</h2>' | first | split: '">' | last | strip_html | strip -%}
+      {%- assign hkey = hid | downcase %}
+    <a class="item" href="#{{ hid }}">{% if hkey contains "pub" %}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h6"></path></svg>{% elsif hkey contains "news" %}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"></path></svg>{% else %}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"></path></svg>{% endif %}{{ htext }}</a>
+    {%- endfor %}
+  </nav>
+
+  <nav class="contact" aria-label="Contact">
+    <p class="side__label">Contact</p>
+    {%- if author.email %}
+    <a class="item" href="mailto:{{ author.email }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m4 7 8 6 8-6"></path></svg>Email</a>
+    {%- endif %}
+    {%- if author.googlescholar %}
+    <a class="item" href="{{ author.googlescholar | escape }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c3.3 2.7 8.7 2.7 12 0v-5"></path><path d="M22 10v6"></path></svg>Google Scholar</a>
+    {%- endif %}
+    {%- if github_url %}
+    <a class="item" href="{{ github_url | escape }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>GitHub</a>
+    {%- endif %}
+    {%- if author.uri %}
+    <a class="item" href="{{ author.uri | escape }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"></path></svg>Website</a>
+    {%- endif %}
+  </nav>
+</aside>
+
+<main class="win" id="main">
+  <header id="about">
+    <h1 class="big">{{ name_en }}{% if name_zh != "" %} <span lang="zh">{{ name_zh }}</span>{% endif %}</h1>
+  </header>
+  <div class="prose">
+{{ body }}
+  </div>
+</main>
+
+</div>
+
+<script>
+/* Highlight the sidebar entry for the section being read. */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.sections a[href^="#"]'));
+  if (!links.length) return;
+  var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var line = window.innerHeight * 0.3, current = 0;
+    for (var i = 0; i < targets.length; i++) {
+      if (targets[i] && targets[i].getBoundingClientRect().top <= line) current = i;
+    }
+    if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) current = targets.length - 1;
+    links.forEach(function (a, i) {
+      var on = i === current;
+      a.classList.toggle('sel', on);
+      if (on) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+</script>
+</body>
+</html>
