@@ -1,8 +1,8 @@
 ---
 ---
 {% comment %}
-  Home page in the Liquid Glass style (design B1): a glass sidebar on a blurred
-  wallpaper, the content in a plain white window. Styles: assets/css/home-glass.css.
+  Home page in the Liquid Glass style (card version): a glass sidebar on a blurred
+  wallpaper; on the right, one white card per section. Styles: assets/css/home-glass.css.
   Content still comes from the usual places:
   - _pages/about.md: title "Name(中文名)", bio, ## sections, News list
   - _data/publications_list.yml: papers (rendered by publication-cards.html)
@@ -27,6 +27,8 @@
 {%- comment -%} News lines are "**Date** — text": keep the dash for readers without CSS, hide it in the two-column row. {%- endcomment -%}
 {%- assign body = content | replace: "</strong> — ", '</strong><span class="sep"> — </span>' | replace: "</strong> – ", '</strong><span class="sep"> – </span>' | replace: "</strong> - ", '</strong><span class="sep"> - </span>' -%}
 {%- assign h2_parts = body | split: '<h2 id="' -%}
+{%- comment -%} Cards: the text before the first ## heading joins the name card; every ## section becomes its own card. {%- endcomment -%}
+{%- assign sections = body | split: '<h2 ' -%}
 <!doctype html>
 <html lang="{{ site.locale | slice: 0,2 | default: 'en' }}">
 <head>
@@ -80,13 +82,18 @@
   </nav>
 </aside>
 
-<main class="win" id="main">
-  <header id="about">
+<main class="col" id="main">
+  <section class="card card--about prose" id="about">
     <h1 class="big">{{ name_en }}{% if name_zh != "" %} <span lang="zh">{{ name_zh }}</span>{% endif %}</h1>
-  </header>
-  <div class="prose">
-{{ body }}
-  </div>
+{{ sections[0] }}
+  </section>
+  {%- for part in sections offset:1 -%}
+    {%- assign sec_bits = part | split: '"' -%}
+    {%- assign sec_id = sec_bits[1] %}
+  <section class="card prose card--{{ sec_id }}">
+<h2 {{ part }}
+  </section>
+  {%- endfor %}
 </main>
 
 </div>

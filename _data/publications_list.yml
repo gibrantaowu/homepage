@@ -16,7 +16,7 @@
 - title: "NoisyEQA: Benchmarking Embodied Question Answering Against Noisy Queries"
   title_url: "https://arxiv.org/abs/2412.10726"
   authors: "Tao Wu, Chuhao Zhou, Yen Heng Wong, Lin Gu, Jianfei Yang"
-  venue_line: "IROS 2025 Workshop"
+  venue_line: "IROS 2025 Workshop & Robot Learning Journal"
   excerpt: "Benchmarks embodied QA when human queries are noisy or imperfect, bridging to real-world deployment."
   paper_url: "https://arxiv.org/abs/2412.10726"
   website_url: ""

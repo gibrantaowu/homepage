@@ -1,10 +1,13 @@
 {% comment %}
-  Publications on the home page (Liquid Glass design B1).
-  Data: _data/publications_list.yml. Every paper gets the same tile: its whole
-  figure in a 2:1 frame (never cropped), then venue, title, authors, summary, links.
+  Publications on the home page (Liquid Glass, card version).
+  Data: _data/publications_list.yml. Every paper gets the same tile:
+  venue (+ badge), title, authors on top; the whole figure in a 2:1 frame
+  (never cropped); the one-line summary below. The title and the figure link
+  to the paper (title_url, else paper_url).
   A "(...)" at the end of venue_line becomes a badge:
   "CVPR 2026 (Highlight)" shows "CVPR 2026" plus a "Highlight" badge.
-  Optional fields: image_alt (figure description), website_url, code_url.
+  Optional fields: image_alt (figure description); website_url and code_url
+  add small links under the summary.
 {% endcomment %}
 {% assign pubs = site.data.publications_list %}
 {% if pubs and pubs.size > 0 %}
@@ -18,14 +21,15 @@
 {% assign venue_badge = venue_parts[1] | remove: ")" | strip %}
 {% assign fig_alt = item.image_alt | default: "Figure 1 of the paper" %}
 <article class="pub">
-{% if item.image and item.image != "" %}{% if href and href != "" %}<a class="pub__fig" href="{{ href }}">{% else %}<span class="pub__fig">{% endif %}<img src="{{ item.image | relative_url }}" alt="{{ fig_alt | escape }}" loading="lazy" decoding="async">{% if href and href != "" %}</a>{% else %}</span>{% endif %}{% endif %}
-<div class="pub__txt">
-{% if item.venue_line and item.venue_line != "" %}<p class="pub__venue">{{ venue_name }}{% if venue_badge != "" %}<span class="pub__badge"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg>{{ venue_badge }}</span>{% endif %}</p>{% endif %}
+<div class="pub__head">
+{% if item.venue_line and item.venue_line != "" %}<p class="pub__venue">{{ venue_name | escape }}{% if venue_badge != "" %}<span class="pub__badge"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg>{{ venue_badge | escape }}</span>{% endif %}</p>{% endif %}
 {% if item.title %}<h3 class="pub__title">{% if href and href != "" %}<a href="{{ href }}">{{ item.title | smartify }}</a>{% else %}{{ item.title | smartify }}{% endif %}</h3>{% endif %}
 {% if item.authors %}<p class="pub__au">{{ item.authors | escape | replace: site.author.name, me_bold }}</p>{% endif %}
-{% if item.excerpt %}<p class="pub__sum">{{ item.excerpt | smartify }}</p>{% endif %}
-<div class="pub__links">{% if item.paper_url and item.paper_url != "" %}<a class="lnk" href="{{ item.paper_url }}">Paper{{ arrow }}</a>{% endif %}{% if item.website_url and item.website_url != "" %}<a class="lnk" href="{{ item.website_url }}">Website{{ arrow }}</a>{% endif %}{% if item.code_url and item.code_url != "" %}<a class="lnk" href="{{ item.code_url }}">Code{{ arrow }}</a>{% endif %}</div>
 </div>
+{% if item.image and item.image != "" %}{% if href and href != "" %}<a class="pub__fig" href="{{ href }}">{% else %}<span class="pub__fig">{% endif %}<img src="{{ item.image | relative_url }}" alt="{{ fig_alt | escape }}" loading="lazy" decoding="async">{% if href and href != "" %}</a>{% else %}</span>{% endif %}{% endif %}
+{% if item.excerpt %}<p class="pub__sum">{{ item.excerpt | smartify }}</p>{% endif %}
+{% capture extra_links %}{% if item.website_url and item.website_url != "" %}<a class="lnk" href="{{ item.website_url }}">Website{{ arrow }}</a>{% endif %}{% if item.code_url and item.code_url != "" %}<a class="lnk" href="{{ item.code_url }}">Code{{ arrow }}</a>{% endif %}{% endcapture %}
+{% if extra_links != "" %}<div class="pub__links">{{ extra_links }}</div>{% endif %}
 </article>
 {% endfor %}
 </div>
