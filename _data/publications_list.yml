@@ -1,4 +1,18 @@
-# Publication cards — order: AbstainEQA first, NoisyEQA second
+# Publication cards — order: first-author papers (newest first), then co-authored papers (newest first)
+- title: "COMICA: A System for Collaborative Multimodal Iteration in Computer-Aided Design"
+  title_url: "https://arxiv.org/abs/2612.05143"
+  authors: "Tao Wu, Yan Li, William P McCarthy, Guangyu Zhao, Runhao Li, Yewen Pu"
+  venue_line: "arXiv 2026"
+  excerpt: "A collaborative agent for 2D CAD that follows sketch-and-text edits while keeping the design's geometric relationships intact."
+  paper_url: "https://arxiv.org/abs/2612.05143"
+  website_url: ""
+  image: /images/highlights/comica-fig1.png
+  image_alt: "Figure 1 of the paper. Four rounds of a designer building a 2D CAD design with COMICA: three circles on a big circle, then two triangles and three diameters, then moving the big circle, then enlarging the small circles. Each round shows the designer's red sketch beside the updated design, which keeps the relationships set up in earlier rounds."
+  tags:
+    - cad
+    - human-ai-collaboration
+    - multimodal
+
 - title: "When Robots Should Say \"I Don't Know\": Benchmarking Abstention in Embodied Question Answering"
   title_url: "https://arxiv.org/abs/2512.04597"
   authors: "Tao Wu, Chuhao Zhou, Guangyu Zhao, Haozhi Cao, Yewen Pu, Jianfei Yang"
@@ -26,3 +40,29 @@
     - embodied-qa
     - robotics
     - eqa
+
+- title: "MomentMem: Memorizing Key Moments for Robot Manipulation"
+  title_url: "https://arxiv.org/abs/2611.26745"
+  authors: "Guangyu Zhao, Yongchang Zhang, Ruizhang Jiang, Zhihong Yu, Yuhao Zhang, Tao Wu, Qimin Zhou, Kunsong Shi, Haoran Wen, Zeyu Zhang, Yin Li, Kun Zhan, Yiwu Zhong"
+  venue_line: "arXiv 2026"
+  excerpt: "Remembering a few key visual moments, rather than whole histories, for long-horizon robot manipulation, with the VMBench benchmark."
+  paper_url: "https://arxiv.org/abs/2611.26745"
+  website_url: ""
+  image: /images/highlights/momentmem-fig1.jpg
+  image_alt: "Figure 1 of the paper. (a) What a robot should remember: full visual memory is redundant and text memory loses details, so MomentMem keeps a few key moments. (b) The VMBench benchmark, with tasks on appearance, spatial location and both. (c) Experiments: a memorizer feeding an executor, and memory that carries over to unseen appearances and tasks."
+  tags:
+    - robot-manipulation
+    - memory
+
+- title: "System Design for Maintaining Internal State Consistency in Long-Horizon Robotic Tabletop Games"
+  title_url: "https://arxiv.org/abs/2603.25405"
+  authors: "Guangyu Zhao, Ceyao Zhang, Chengdong Ma, Tao Wu, Yiyang Song, Haoxuan Ru, Yifan Zhong, Ruilin Yan, Lingfeng Li, Ruochong Li, Yu Li, Xuyuan Han, Yun Ding, Ruizhang Jiang, Xiaochuan Zhang, Yichao Li, Yuanpei Chen, Yaodong Yang, Yitao Liang"
+  venue_line: "arXiv 2026"
+  excerpt: "System design that keeps a Mahjong-playing robot's internal state consistent through long, multi-player tabletop games."
+  paper_url: "https://arxiv.org/abs/2603.25405"
+  website_url: ""
+  image: /images/highlights/tabletop-mahjong-fig1.jpg
+  image_alt: "Figure 1 of the paper. A humanoid robot plays Mahjong with three people. Around a shared internal game state sit action execution with a robot hand and arm, tactile recovery, real-time perception and a vision-language model for strategy; below, three examples of game history guiding the robot's reasoning and actions."
+  tags:
+    - robotics
+    - system-design
