@@ -112,7 +112,7 @@ h1, h2, h3 { font-family: var(--display); }
 .big { margin: 0 0 20px; font-size: 60px; line-height: 1.05; font-weight: 700; letter-spacing: -.035em; }
 .big span { font-weight: 500; color: var(--muted); }
 
-.prose > p { margin: 0; max-width: 760px; font-size: 19px; line-height: 1.65; }
+.prose > p { margin: 0; font-size: 19px; line-height: 1.65; }
 .prose > p + p { margin-top: .9em; }
 /* scroll-margin: a sidebar jump lands with the card's top edge just below the window top */
 .card h2 { margin: 0 0 24px; font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -.025em; scroll-margin-top: 72px; }

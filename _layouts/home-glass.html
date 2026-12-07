@@ -29,6 +29,8 @@
 {%- assign h2_parts = body | split: '<h2 id="' -%}
 {%- comment -%} Cards: the text before the first ## heading joins the name card; every ## section becomes its own card. {%- endcomment -%}
 {%- assign sections = body | split: '<h2 ' -%}
+{%- comment -%} In the bio, a word joiner after each en dash keeps pairs such as "human–robot" together at a line end. {%- endcomment -%}
+{%- assign intro = sections[0] | replace: "–", "–&#8288;" -%}
 <!doctype html>
 <html lang="{{ site.locale | slice: 0,2 | default: 'en' }}">
 <head>
@@ -85,7 +87,7 @@
 <main class="col" id="main">
   <section class="card card--about prose" id="about">
     <h1 class="big">{{ name_en }}{% if name_zh != "" %} <span lang="zh">{{ name_zh }}</span>{% endif %}</h1>
-{{ sections[0] }}
+{{ intro }}
   </section>
   {%- for part in sections offset:1 -%}
     {%- assign sec_bits = part | split: '"' -%}
