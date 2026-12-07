@@ -125,33 +125,59 @@ h1, h2, h3 { font-family: var(--display); }
 #news + ul li > strong:first-child { position: absolute; left: 0; top: 16px; width: 120px; font-size: 15px; line-height: 24.65px; font-weight: 600; color: var(--muted); }
 .sep { display: none; }
 
-/* ---------- Publications: one identical tile per paper ---------- */
-/* Order inside a tile: venue + badge, title, authors / whole figure / one-line summary */
-.pubs { display: flex; flex-direction: column; gap: 20px; }
-.pub { border-radius: 24px; background: var(--tile); padding: 28px 24px 26px; }
-.pub__head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
-.pub__fig {
-  display: block; background: #fff; border-radius: 16px; padding: 18px;
-  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .07), 0 1px 2px rgba(0, 0, 0, .04), 0 10px 30px rgba(0, 30, 40, .06);
-  transition: box-shadow .2s ease;
+/* ---------- Publications: one row per paper, like the News rows (design B6) ---------- */
+/* Left: the whole figure on a light gray tile. Every tile is the same size (264 x 126) whatever the
+   figure's shape; the figure is printed straight onto the tile (no outline or padding, its white
+   takes the tile's gray), so a figure of another shape just shows more gray at two sides.
+   Right: title, authors and venue, spread evenly down the tile's height. The title's capitals meet
+   the tile's top; the venue line (the badge's lower edge, or the venue's baseline) meets its bottom.
+   Each text block is trimmed to its letters (cap height to baseline), so gaps that are equal also
+   look equal. If one paper's text needs more room (narrower windows), every row grows to the same
+   height (grid-auto-rows: 1fr), so the tiles stay identical; at 1260px wide and up, all titles fit
+   in two lines and every tile is 264 x 126. */
+.card--publications { padding-bottom: 36px; }
+.card h2#publications { margin-bottom: 12px; }
+.pubs { display: grid; grid-auto-rows: 1fr; }
+.pub {
+  display: grid; grid-template-columns: 264px minmax(0, 1fr); grid-template-areas: "fig head";
+  column-gap: 24px; align-items: stretch;
+  padding: 24px 0; border-top: 1px solid var(--hair);
 }
-a.pub__fig:hover { box-shadow: 0 0 0 .5px rgba(0, 0, 0, .09), 0 2px 4px rgba(0, 0, 0, .05), 0 16px 40px rgba(0, 30, 40, .12); }
-/* Same 2:1 frame for every figure; contain = the whole figure is always visible. */
-.pub__fig img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
+.pub__fig {
+  grid-area: fig; position: relative; display: block; min-height: 126px;
+  border-radius: 8px; background: var(--tile); overflow: hidden; isolation: isolate;
+  transition: opacity .2s ease;
+}
+a.pub__fig:hover { opacity: .86; }
+.pub__fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.pub__head { grid-area: head; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
+.pub__title { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; text-wrap: pretty; text-box: trim-both cap alphabetic; }
+.pub__title a { color: var(--ink); }
+.pub__title a:hover { color: var(--link); }
+.pub__au { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-3); text-box: trim-both cap alphabetic; }
+.pub__au strong { font-weight: 600; color: var(--ink); }
 .pub__venue { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 24px; font-size: 14px; font-weight: 600; color: var(--muted); }
+/* A venue without the badge or links ends at its baseline, so the letters meet the tile's bottom */
+.pub__venue:not(:has(.pub__badge, .lnk)) { display: block; min-height: 0; line-height: 1.3; text-box: trim-both cap alphabetic; }
 .pub__badge {
   display: inline-flex; align-items: center; gap: 4px;
   height: 24px; padding: 0 10px; border-radius: 999px;
   background: #fff1de; color: #9a4500;   /* 5.9:1 */
   font-size: 13px; font-weight: 600;
 }
-.pub__title { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; }
-.pub__title a { color: var(--ink); }
-.pub__title a:hover { color: var(--link); }
-.pub__au { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-3); }
-.pub__au strong { font-weight: 600; color: var(--ink); }
-.pub__sum { margin: 18px 0 0; font-size: 16px; line-height: 1.5; color: var(--muted-2); }
-.pub__links { margin-top: 14px; display: flex; flex-wrap: wrap; column-gap: 24px; }
+@supports not (text-box: trim-both cap alphabetic) {
+  .pub__title { margin: -5.4px 0; }
+  .pub__au { margin: -5.8px 0; }
+  .pub__venue:not(:has(.pub__badge, .lnk)) { margin: -4px 0; }
+}
+/* Narrow cards (windows below about 1150px, and phones): the text column beside the tile would be too
+   thin, so the text comes first and the figure goes underneath at full width, same tile shape. */
+.card--publications { container: pubs / inline-size; }
+@container pubs (max-width: 679px) {
+  .pubs { grid-auto-rows: auto; }
+  .pub { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "fig"; row-gap: 14px; }
+  .pub__fig { min-height: 0; aspect-ratio: 264 / 126; }
+}
 .lnk {
   display: inline-flex; align-items: center; gap: 5px;
   min-height: 44px; margin: -11px 0;   /* 44px touch target, 22px visual line */
@@ -179,17 +205,13 @@ a.pub__fig:hover { box-shadow: 0 0 0 .5px rgba(0, 0, 0, .09), 0 2px 4px rgba(0, 
   .card, .card--about { padding: 32px 20px 36px; border-radius: 26px; }
   .card--news { padding-bottom: 24px; }
   .card h2 { margin-bottom: 18px; font-size: 28px; scroll-margin-top: 44px; }
-  .card h2#news { margin-bottom: 8px; }
+  .card h2#news, .card h2#publications { margin-bottom: 8px; }
   .big { font-size: 44px; }
   .prose > p { font-size: 17px; }
   #news + ul li { padding-left: 0; }
   #news + ul li > strong:first-child { position: static; display: block; width: auto; margin-bottom: 2px; line-height: 1.5; }
-  .pub { padding: 20px 12px 18px; border-radius: 20px; }
-  .pub__head { padding: 0 4px; margin-bottom: 16px; }
-  .pub__fig { padding: 10px; border-radius: 14px; }
-  .pub__sum, .pub__links { padding: 0 4px; }
-  .pub__sum { margin-top: 14px; }
-  .pub__title { font-size: 20px; }
+  .card--publications { padding-bottom: 16px; }
+  .pub { padding: 20px 0; }
 }
 
 /* ---------- Accessibility fallbacks ---------- */
