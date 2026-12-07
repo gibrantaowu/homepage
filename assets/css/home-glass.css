@@ -126,9 +126,10 @@ h1, h2, h3 { font-family: var(--display); }
 .sep { display: none; }
 
 /* ---------- Publications: one row per paper, like the News rows (design B6) ---------- */
-/* Left: the whole figure on a light gray tile. Every tile is the same size (264 x 126) whatever the
-   figure's shape; the figure is printed straight onto the tile (no outline or padding, its white
-   takes the tile's gray), so a figure of another shape just shows more gray at two sides.
+/* Left: a cover picture on a light gray tile, every tile the same size (264 x 126). The cover is a
+   part of the paper's figure cropped to the tile's shape, so it fills the tile like an album cover;
+   it is printed straight onto the tile (no outline or padding, its white takes the tile's gray).
+   A picture of another shape is cropped around its centre to fill the tile.
    Right: title, authors and venue, spread evenly down the tile's height. The title's capitals meet
    the tile's top; the venue line (the badge's lower edge, or the venue's baseline) meets its bottom.
    Each text block is trimmed to its letters (cap height to baseline), so gaps that are equal also
@@ -149,7 +150,7 @@ h1, h2, h3 { font-family: var(--display); }
   transition: opacity .2s ease;
 }
 a.pub__fig:hover { opacity: .86; }
-.pub__fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.pub__fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
 .pub__head { grid-area: head; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
 .pub__title { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; text-wrap: pretty; text-box: trim-both cap alphabetic; }
 .pub__title a { color: var(--ink); }

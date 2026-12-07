@@ -1,16 +1,20 @@
 {% comment %}
   Publications on the home page (Liquid Glass, card version), as a list like the
   News rows: one row per paper, a hairline between papers.
-  Data: _data/publications_list.yml. Each row: the whole figure on the left (same
-  size tile for every paper, never cropped); title, authors and venue on the right.
+  Data: _data/publications_list.yml. Each row: a cover picture on the left (same
+  size tile for every paper, 264 x 126); title, authors and venue on the right.
+  The cover is `cover` (a part of the figure cropped by hand to the tile's shape,
+  described by `cover_alt`); without one, `image` is shown, cropped around its
+  centre to fill the tile. `image` / `image_alt` keep the paper's whole Figure 1.
   The title and the figure link to the paper (title_url, else paper_url).
   A "(...)" at the end of venue_line becomes a badge:
   "CVPR 2026 (Highlight)" shows "CVPR 2026" plus a "Highlight" badge.
   Author lists longer than 8 names are shortened to the names up to and
   including site.author.name, then "…", then the last author; the full list
   stays in the row's title attribute.
-  Optional fields: image_alt (figure description); website_url and code_url
-  add small links after the venue. excerpt is kept in the data but not shown.
+  Optional fields: cover, cover_alt, image_alt (figure description); website_url
+  and code_url add small links after the venue. excerpt is kept in the data but
+  not shown.
 {% endcomment %}
 {% assign pubs = site.data.publications_list %}
 {% if pubs and pubs.size > 0 %}
@@ -22,7 +26,8 @@
 {% assign venue_parts = item.venue_line | split: " (" %}
 {% assign venue_name = venue_parts[0] %}
 {% assign venue_badge = venue_parts[1] | remove: ")" | strip %}
-{% assign fig_alt = item.image_alt | default: "Figure 1 of the paper" %}
+{% assign pic = item.cover | default: item.image %}
+{% if item.cover and item.cover != "" %}{% assign fig_alt = item.cover_alt | default: item.image_alt | default: "Cover picture from Figure 1 of the paper" %}{% else %}{% assign fig_alt = item.image_alt | default: "Figure 1 of the paper" %}{% endif %}
 {% assign au_text = item.authors %}
 {% assign au_list = item.authors | split: ", " %}
 {% if au_list.size > 8 %}
@@ -44,7 +49,7 @@
 {% if item.authors %}<p class="pub__au"{% if au_text != item.authors %} title="{{ item.authors | escape }}"{% endif %}>{{ au_text | escape | replace: site.author.name, me_bold }}</p>{% endif %}
 {% if show_venue %}<p class="pub__venue">{{ venue_name | escape }}{% if venue_badge and venue_badge != "" %}<span class="pub__badge"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg>{{ venue_badge | escape }}</span>{% endif %}{{ extra_links }}</p>{% endif %}
 </div>
-{% if item.image and item.image != "" %}{% if href and href != "" %}<a class="pub__fig" href="{{ href }}">{% else %}<span class="pub__fig">{% endif %}<img src="{{ item.image | relative_url }}" alt="{{ fig_alt | escape }}" loading="lazy" decoding="async">{% if href and href != "" %}</a>{% else %}</span>{% endif %}{% endif %}
+{% if pic and pic != "" %}{% if href and href != "" %}<a class="pub__fig" href="{{ href }}">{% else %}<span class="pub__fig">{% endif %}<img src="{{ pic | relative_url }}" alt="{{ fig_alt | escape }}" loading="lazy" decoding="async">{% if href and href != "" %}</a>{% else %}</span>{% endif %}{% endif %}
 </article>
 {% endfor %}
 </div>

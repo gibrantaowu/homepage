@@ -8,6 +8,7 @@
   website_url: ""
   image: /images/highlights/comica-fig1.png
   image_alt: "Figure 1 of the paper. Four rounds of a designer building a 2D CAD design with COMICA: three circles on a big circle, then two triangles and three diameters, then moving the big circle, then enlarging the small circles. Each round shows the designer's red sketch beside the updated design, which keeps the relationships set up in earlier rounds."
+  cover: /images/highlights/comica-cover.jpg
   tags:
     - cad
     - human-ai-collaboration
@@ -21,6 +22,7 @@
   paper_url: "https://arxiv.org/abs/2512.04597"
   website_url: ""
   image: /images/highlights/abstain-eqa-fig1.jpg
+  cover: /images/highlights/abstain-eqa-cover.jpg
   image_alt: "Figure 1 of the paper. Left: an elderly person asks whether the bathroom floor is wet, and the robot answers “dry” without ever having seen the bathroom. Right: a question about pillows that does not say which pillows sends the robot exploring at random."
   tags:
     - embodied-qa
@@ -35,6 +37,7 @@
   paper_url: "https://arxiv.org/abs/2412.10726"
   website_url: ""
   image: /images/highlights/noisy-eqa.png
+  cover: /images/highlights/noisy-eqa-cover.jpg
   image_alt: "Figure 1 of the paper. A clear question leads the robot straight to the dining table, while a mistaken one (kitchen instead of dining room) sends it round a wrong loop; below, a taxonomy of noisy questions."
   tags:
     - embodied-qa
@@ -50,6 +53,8 @@
   website_url: ""
   image: /images/highlights/momentmem-fig1.jpg
   image_alt: "Figure 1 of the paper. (a) What a robot should remember: full visual memory is redundant and text memory loses details, so MomentMem keeps a few key moments. (b) The VMBench benchmark, with tasks on appearance, spatial location and both. (c) Experiments: a memorizer feeding an executor, and memory that carries over to unseen appearances and tasks."
+  cover: /images/highlights/momentmem-cover.jpg
+  cover_alt: "Panels (a) and (b) of the paper's Figure 1: full visual memory is redundant and text memory loses details, so MomentMem keeps a few key moments; and the VMBench benchmark, with tasks on appearance, spatial location and both."
   tags:
     - robot-manipulation
     - memory
@@ -63,6 +68,8 @@
   website_url: ""
   image: /images/highlights/tabletop-mahjong-fig1.jpg
   image_alt: "Figure 1 of the paper. A humanoid robot plays Mahjong with three people. Around a shared internal game state sit action execution with a robot hand and arm, tactile recovery, real-time perception and a vision-language model for strategy; below, three examples of game history guiding the robot's reasoning and actions."
+  cover: /images/highlights/tabletop-mahjong-cover.jpg
+  cover_alt: "Top of the paper's Figure 1: a humanoid robot plays Mahjong with three people. Around a shared internal game state sit action execution with a robot hand and arm, tactile recovery, real-time perception and a vision-language model for strategy."
   tags:
     - robotics
     - system-design
