@@ -1,8 +1,8 @@
 ---
 ---
 {% comment %}
-  Home page in the Liquid Glass style (card version): a glass sidebar on a blurred
-  wallpaper; on the right, one white card per section. Styles: assets/css/home-glass.css.
+  Glass sidebar and one card per section. Styles: assets/css/home-glass.css.
+  The lake vignette opens _includes/moon-quote.html.
   Content still comes from the usual places:
   - _pages/about.md: title "Name(中文名)", bio, ## sections, News list
   - _data/publications_list.yml: papers (rendered by publication-cards.html)
@@ -37,10 +37,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% include seo.html %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="{{ '/assets/css/home-glass.css' | relative_url }}">
+<link rel="preload" href="{{ '/assets/webfonts/inter-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/home-glass.css' | relative_url }}?v=moon-1">
 {% include head/custom.html %}
 </head>
 <body>
@@ -87,6 +85,17 @@
 <main class="col" id="main">
   <section class="card card--about prose" id="about">
     <h1 class="big">{{ name_en }}{% if name_zh != "" %} <span lang="zh">{{ name_zh }}</span>{% endif %}</h1>
+    <div class="margin-art">
+      <img class="vignette" src="{{ '/images/moon-lake.webp' | relative_url }}" alt="" width="2400" height="900">
+      <button type="button" id="moon-open" aria-label="Read a quotation on The Moon and Sixpence"
+              title="The Moon and Sixpence · 月亮与六便士" aria-haspopup="dialog" aria-controls="moon-letter">
+        <span>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 6.2Q7 3.5 2.1 5.1v13.5Q7 17 12 19.8q5-2.8 9.9-1.2V5.1Q17 3.5 12 6.2v13.6"/>
+          </svg>
+        </span>
+      </button>
+    </div>
 {{ intro }}
   </section>
   {%- for part in sections offset:1 -%}
@@ -99,6 +108,8 @@
 </main>
 
 </div>
+
+{% include moon-quote.html %}
 
 <script>
 /* Highlight the sidebar entry for the section being read. */

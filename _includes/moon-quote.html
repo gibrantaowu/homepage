@@ -1,0 +1,51 @@
+<!-- Moon photograph: NASA’s Scientific Visualization Studio, https://svs.gsfc.nasa.gov/5187/ -->
+<dialog class="leaf" id="moon-letter" aria-labelledby="moon-title" aria-describedby="quotation">
+  <button type="button" aria-label="Close quotation" autofocus class="leaf-close">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </svg>
+  </button>
+  <div class="leaf-art" aria-hidden="true">
+    <img src="{{ '/images/moon-lake.webp' | relative_url }}" alt="" width="2400" height="900">
+  </div>
+  <div class="page">
+    <h2 id="moon-title">The Moon and Sixpence</h2>
+    <span class="printers-mark" aria-hidden="true">
+      <i></i>
+      <svg viewBox="0 0 32 16" width="32" height="16" fill="currentColor">
+        <path d="M16 0Q16.8 7 23 8Q16.8 9 16 16Q15.2 9 9 8Q15.2 7 16 0M3 6l2 2-2 2-2-2zm26 0 2 2-2 2-2-2z"/>
+      </svg>
+      <i></i>
+    </span>
+    <blockquote id="quotation" cite="https://www.bookthink.com/0162/162mas1.htm">
+      <p>“If you look on the ground in search of a sixpence, you don’t look up, and so miss the moon.”</p>
+      <p lang="zh-Hans">“若只顾低头寻找六便士，<br>便会错过天上的月亮。”</p>
+    </blockquote>
+    <a class="attribution" href="https://www.bookthink.com/0162/162mas1.htm" target="_blank"
+       rel="noopener noreferrer" aria-label="Quotation attributed to W. Somerset Maugham. Read the source.">
+      Attributed to W. Somerset Maugham
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 18 18 6M6 6h12v12"/>
+      </svg>
+    </a>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const opener = document.getElementById('moon-open');
+  const dialog = document.getElementById('moon-letter');
+  opener.addEventListener('click', () => {
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+  dialog.querySelector('.leaf-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const { left, top, right, bottom } = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+      dialog.close();
+    }
+  });
+})();
+</script>

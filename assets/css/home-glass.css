@@ -1,18 +1,24 @@
-/* Home page in the Liquid Glass style (design B1). Used by _layouts/home-glass.html.
-   Glass only on the sidebar (the functional layer); the content sits in a plain
-   white window. Light only: the site dropped dark mode in April 2026. */
+/* Home page in the Liquid Glass style. Used by _layouts/home-glass.html. */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../webfonts/inter-latin.woff2") format("woff2");
+}
 
 :root {
-  --ink: #1d1d1f;
-  --ink-2: #3a3a3c;
-  --ink-3: #424245;
-  --muted: #6e6e73;    /* 5.07:1 on white, 4.66:1 on --tile */
+  --ink: #1a2a38;
+  --ink-2: #33495b;
+  --ink-3: #435362;
+  --muted: #586d7d;
   --muted-2: #5c5c61;  /* 6.1:1 on --tile */
-  --link: #0066cc;     /* 5.6:1 on white */
-  --link-hover: #0077ed;
-  --page: #d9e6e8;
-  --tile: #f5f5f7;
-  --hair: #e8e8ed;
+  --link: #29679b;
+  --link-hover: #0f578c;
+  --page: #c3d8e6;
+  --tile: #f4f7f9;
+  --hair: #dee7ee;
+  --serif: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
   --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
@@ -41,10 +47,21 @@ h1, h2, h3 { font-family: var(--display); }
 }
 .skip:focus { top: 12px; }
 
-/* Wallpaper: a small pre-blurred image made from the two papers' figures. */
+/* The distant shore shows through the glass and around the page margins. */
 .wall {
-  position: fixed; inset: 0; z-index: 0;
+  position: fixed; inset: 0; z-index: 0; overflow: hidden;
   background: var(--page) url("../../images/home-wallpaper.jpg") center / cover no-repeat;
+}
+.wall::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 13% 81%, #fff5dccc, transparent 36%),
+              radial-gradient(ellipse at 84% 60%, #f3efe5b0, transparent 45%),
+              linear-gradient(160deg, #779bbcdd, #c0d8e9eb 40%, #d6e4eae6 66%, #aac4dbe0);
+}
+.wall::after {
+  content: ""; position: absolute; bottom: -1px; left: 0; width: 100%;
+  height: clamp(210px, 40vh, 520px); opacity: .50; filter: saturate(.83);
+  background: url("../../images/moon-shore.webp") center / 100% 100% no-repeat;
 }
 
 .frame {
@@ -56,11 +73,11 @@ h1, h2, h3 { font-family: var(--display); }
 /* Liquid Glass, regular variant: blur + saturation, white fill, 1px rim light. */
 .lg {
   position: relative;
-  background: rgba(255, 255, 255, .55);
-  -webkit-backdrop-filter: blur(30px) saturate(1.6);
-  backdrop-filter: blur(30px) saturate(1.6);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .9), inset 0 -1px 1px rgba(255, 255, 255, .35),
-              0 0 0 .5px rgba(0, 0, 0, .06), 0 20px 50px rgba(0, 40, 50, .14);
+  background: linear-gradient(140deg, rgba(250,253,255,.67), rgba(246,252,255,.49) 66%, rgba(252,253,254,.49));
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: inset 0 1px 1px #fffffff2, inset 0 -1px 1px #ffffff86,
+              0 0 0 .5px #25405f12, 0 16px 38px #27486721;
 }
 .lg::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
@@ -90,24 +107,33 @@ h1, h2, h3 { font-family: var(--display); }
 .me__name span { font-weight: 500; color: var(--ink-2); }
 .me__role { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
 .side nav { display: flex; flex-direction: column; gap: 2px; }
-.side__label { margin: 0 12px 6px; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #48484a; }
+.side__label { margin: 0 12px 6px; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #485d6e; }
 .item {
   display: flex; align-items: center; gap: 12px;
   min-height: 40px; padding: 0 12px; border-radius: 12px;
   color: var(--ink); font-size: 15px; font-weight: 500;
+  transition: background-color .2s ease, box-shadow .2s ease;
 }
 .item svg { flex: none; color: var(--link); }
-.item:hover { background: rgba(0, 0, 0, .05); color: var(--ink); }
-.item.sel { background: rgba(0, 0, 0, .08); font-weight: 600; }
+.item:hover { background: #ffffff54; color: var(--ink); }
+.item.sel {
+  color: #1b3c59; background: #ffffff94; font-weight: 600;
+  box-shadow: inset 0 1px 1px #fff, 0 1px 4px #2649650e;
+}
 
 /* ---------- Right side: one white card per section, floating like the sidebar ---------- */
 .col { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .card {
-  background: #fff; border-radius: 30px;
-  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .07), 0 18px 48px rgba(0, 40, 50, .14);
+  background: linear-gradient(128deg, #fffffffc, #fbfdff 80%, #f8fbfdfc); border-radius: 30px;
+  box-shadow: 0 0 0 .5px #29445d12, 0 15px 43px #193f5e1a, inset 0 0 0 1px #fff;
   padding: 52px 56px 56px;
 }
-.card--about { padding: 56px 56px 60px; scroll-margin-top: 20px; }
+.card--about {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: 56px 56px 60px; scroll-margin-top: 20px;
+}
+.card--about .big, .card--about p { position: relative; z-index: 1; }
+.big, .card h2 { color: #172d40; }
 .card--news { padding-bottom: 44px; }
 .big { margin: 0 0 20px; font-size: 60px; line-height: 1.05; font-weight: 700; letter-spacing: -.035em; }
 .big span { font-weight: 500; color: var(--muted); }
@@ -215,10 +241,133 @@ a.pub__fig:hover { opacity: .86; }
   .pub { padding: 20px 0; }
 }
 
+/* ---------- The Moon and Sixpence ---------- */
+.margin-art {
+  position: absolute; right: 0; top: 0;
+  width: min(50%, 394px); height: 143px;
+}
+.vignette {
+  object-fit: cover; object-position: right center;
+  display: block; width: 100%; height: 100%; pointer-events: none; opacity: .83;
+  mask-image: linear-gradient(90deg, transparent, #0002 15%, #000 52%), linear-gradient(black 0%, black 64%, #000c 79%, transparent 100%);
+  mask-composite: intersect;
+  transition: opacity .34s ease;
+}
+#moon-open, .leaf-close {
+  cursor: pointer; border: none; padding: 0; background: none; appearance: none; color: #294b65;
+  -webkit-tap-highlight-color: transparent;
+}
+#moon-open {
+  position: absolute; z-index: 2; top: 0; right: 0; height: 90%; width: 64%; max-width: 245px;
+  display: flex; justify-content: flex-end; align-items: flex-start; padding: 16px;
+}
+#moon-open span, .leaf-close {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(140deg, #ffffffa6, #fffffe60);
+  -webkit-backdrop-filter: blur(12px) saturate(1.22);
+  backdrop-filter: blur(12px) saturate(1.22);
+  box-shadow: inset 0 1px 1px #fff, inset 0 -1px 1px #fffc, 0 0 0 .5px #1426351f, 0 3px 10px #25476519;
+  transition: transform .21s ease, background-color .21s ease;
+}
+.margin-art:has(button:is(:hover, :focus-visible)) .vignette { opacity: 1; }
+#moon-open:is(:hover, :focus-visible) span, .leaf-close:hover { transform: translateY(-1.5px); background-color: #fff9; }
+#moon-open:focus-visible { outline: none; }
+#moon-open:focus-visible span, .leaf-close:focus-visible { outline: 2px solid #27547e; outline-offset: 3px; }
+
+/* ---------- Quotation dialog ---------- */
+body:has(#moon-letter[open]) { overflow: hidden; }
+.leaf {
+  position: fixed; max-width: calc(100vw - 28px); width: 480px; max-height: calc(100dvh - 36px); margin: auto;
+  color: #233748; background: linear-gradient(#e5eff7ed, #f8fbfaef 55%, #faf9f4f5);
+  padding: 0; border: 1px solid white; border-radius: 30px; overflow: auto; text-align: center;
+  box-shadow: 0 28px 80px #0926454a, 0 0 0 .6px #25404d1a, inset 0 0 12px #fffb;
+  -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px);
+}
+.leaf :where(h2, p, blockquote) { margin: 0; }
+.leaf::backdrop { background: #10294342; -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
+.leaf[open] { animation: reveal .28s ease-out; }
+@keyframes reveal { from { opacity: 0; transform: scale(.97) translateY(6px); } to { opacity: 1; transform: none; } }
+.leaf-close { position: absolute; right: 15px; top: 15px; width: 43px; height: 43px; z-index: 1; }
+.leaf-close svg { width: 21px; height: 21px; }
+.leaf-art { position: relative; width: 100%; height: clamp(214px, 52vw, 253px); overflow: hidden; mask-image: linear-gradient(#000 76%, transparent); }
+.leaf-art img { position: absolute; max-width: none; object-fit: cover; width: max(159%, 600px); height: 100%; top: 0; left: 50%; transform: translateX(-68%); }
+.leaf .page { padding: 10px 32px 32px; }
+.leaf h2 { font: italic 32px/1.16 var(--serif); letter-spacing: -.027em; color: #29475c; }
+.printers-mark { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 14px 0; color: #748fa1; }
+.printers-mark i { height: 1px; width: 51px; background: linear-gradient(to right, transparent, currentColor); display: block; }
+.printers-mark i:last-child { transform: rotate(180deg); }
+.leaf blockquote p { font: 19px/1.52 var(--serif); text-wrap: balance; color: #234157; }
+.leaf [lang] { font: 17px/1.8 STSong, "Songti SC", SimSun, serif; letter-spacing: .035em; margin: 16px 0 19px; }
+.attribution { display: inline-flex; align-items: center; gap: 4px; color: #3c5b6e; font: italic 16px/1.4 var(--serif); min-height: 36px; }
+.attribution:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+@media (min-width: 761px) and (max-width: 1120px) {
+  .big { font-size: clamp(41px, 4.85vw, 54px); }
+  .margin-art { width: 48%; height: 124px; }
+  #moon-open { padding: 12px; width: 68%; }
+}
+
+@media (min-width: 761px) and (max-width: 899px) {
+  .frame { flex-wrap: nowrap; gap: 14px; padding: 14px; }
+  .side { flex: 0 0 232px; padding-inline: 10px; }
+  .card { padding-inline: 30px; }
+  .big { font-size: 37px; }
+  .me__role { font-size: 13px; }
+  .prose > p { font-size: 17px; }
+  .margin-art { height: 116px; }
+}
+
+@media (max-width: 760px) {
+  .side .contact .item { font-size: 14px; gap: 6px; padding-inline: 11px; border-radius: 14px; box-shadow: inset 0 1px 1px #ffffffa6; }
+  .side .contact svg { width: 16px; height: 16px; }
+  .big { font-size: clamp(28px, 8.25vw, 44px); }
+  .margin-art { width: min(51%, 300px); height: clamp(85px, 22vw, 102px); }
+  #moon-open { padding: 10px; width: 75%; }
+  #moon-open span { width: 28px; height: 28px; }
+  #moon-open svg { width: 15px; height: 15px; }
+  .wall::after { width: 170%; }
+}
+
+@media (max-width: 600px) {
+  .leaf .page { padding: 4px 20px 23px; }
+  .leaf h2 { font-size: clamp(24px, 7.6vw, 32px); }
+  .leaf blockquote p { font-size: 17px; }
+  .leaf blockquote [lang] { font-size: 15px; }
+  .attribution { font-size: 15px; }
+}
+
+@media (max-width: 430px) {
+  .side .contact .item { font-size: 13px; gap: 5px; padding-inline: 9px; }
+  .vignette { mask-image: linear-gradient(90deg, transparent 4%, #0002 18%, #000 52%), linear-gradient(black 0%, black 64%, #000c 79%, transparent 100%); }
+}
+
+@media (max-width: 374px) {
+  .side .contact .item { padding-inline: 9px; font-size: 12px; }
+  .side .contact .item svg { display: none; }
+  .margin-art { width: 49%; height: 81px; }
+  .vignette { mask-image: linear-gradient(90deg, transparent 22%, #0003 32%, #000 51%), linear-gradient(black 0%, black 64%, #000c 79%, transparent 100%); }
+  #moon-open { padding: 9px; width: 77%; }
+}
+
+@media (max-height: 570px) and (min-width: 550px) {
+  .leaf[open] { width: min(750px, 95vw); display: grid; grid-template-columns: 39% 1fr; max-height: calc(100dvh - 24px); }
+  .leaf-art { height: auto; container-type: size; align-self: stretch; mask-image: linear-gradient(90deg, #000 78%, transparent); }
+  .leaf-art img { width: 760px; width: max(100%, 266.67cqh); transform: translateX(-64%); }
+  .leaf-close { left: 12px; top: 12px; width: 36px; height: 36px; }
+  .leaf .page { padding: 24px 21px 16px 12px; }
+  .leaf h2 { font-size: clamp(23px, 3.7vw, 31px); }
+  .leaf .printers-mark { margin: 10px 0; }
+  .leaf blockquote p { font-size: clamp(16px, 2.2vw, 18px); }
+  .leaf blockquote [lang] { margin: 12px 0; font-size: 15px; }
+  .attribution { font-size: 15px; }
+}
+
 /* ---------- Accessibility fallbacks ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pub__fig { transition: none; }
+  .pub__fig, .leaf[open], .leaf-close, #moon-open span, .vignette, .item {
+    animation: none; transition: none;
+  }
 }
 @media (prefers-reduced-transparency: reduce) {
   .lg { background: #f5f5f7; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -227,8 +376,12 @@ a.pub__fig:hover { opacity: .86; }
   .lg { background: #fff; box-shadow: 0 0 0 1px var(--muted); }
   .card, .pub__fig { box-shadow: 0 0 0 1px var(--muted); }
 }
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .leaf, #moon-open span, .leaf-close { background: #fff; backdrop-filter: none; }
+  .side .sel { background: #eaf0f5; }
+}
 @media print {
-  .wall, .side, .skip { display: none; }
+  .wall, .side, .skip, .margin-art, .leaf[open] { display: none !important; }
   .frame, .col { display: block; padding: 0; }
-  .card { box-shadow: none; padding: 0 0 24px; }
+  .card { background: none; box-shadow: none; padding: 0 0 24px; }
 }
